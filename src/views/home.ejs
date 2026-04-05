@@ -1,0 +1,38 @@
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+  <div class="bg-white p-6 rounded-2xl shadow">
+    <p class="text-sm text-gray-500">Total Mahasiswa</p>
+    <p class="text-3xl font-bold text-blue-600"><%= totalMahasiswa %></p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow">
+    <p class="text-sm text-gray-500">Total Dosen</p>
+    <p class="text-3xl font-bold text-green-600"><%= totalDosen %></p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow">
+    <p class="text-sm text-gray-500">Total Matkul</p>
+    <p class="text-3xl font-bold text-purple-600"><%= totalMatkul %></p>
+  </div>
+</div>
+
+<!-- Tabel Data Mahasiswa -->
+<div class="bg-white p-6 rounded-2xl shadow">
+  <h2 class="text-lg font-bold mb-4">Data Mahasiswa</h2>
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-4 py-2">No</th>
+        <th class="px-4 py-2">Nama</th>
+        <th class="px-4 py-2">NIM</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% mahasiswa.forEach((m, i) => { %>
+      <tr class="border-t">
+        <td class="px-4 py-2"><%= i + 1 %></td>
+        <td class="px-4 py-2"><%= m.nama %></td>
+        <td class="px-4 py-2"><%= m.nim %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
