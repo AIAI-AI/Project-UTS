@@ -1,48 +1,55 @@
-<div class="bg-white p-6 rounded-2xl shadow max-w-lg">
-  <h2 class="text-xl font-bold mb-4">Edit Mahasiswa</h2>
+<!-- Notifikasi -->
+<% if (success) { %>
+<div class="bg-green-100 text-green-700 px-4 py-3 rounded mb-4"><%= success %></div>
+<% } %>
+<% if (error) { %>
+<div class="bg-red-100 text-red-700 px-4 py-3 rounded mb-4"><%= error %></div>
+<% } %>
 
-  <form onsubmit="return validateForm()" action="/mahasiswa/update/<%= mhs.id %>" method="POST">
-    
-    <input 
-      name="nama" 
-      value="<%= mhs.nama %>" 
-      class="w-full mb-3 p-2 border rounded" 
-    />
-
-    <input 
-      name="nim" 
-      value="<%= mhs.nim %>" 
-      class="w-full mb-3 p-2 border rounded"
-    />
-
-    <div class="flex gap-3">
-      <button class="bg-yellow-500 text-white px-4 py-2 rounded">
-        Update
-      </button>
-
-      <!-- Tombol Kembali -->
-      <a href="/mahasiswa" class="bg-gray-400 text-white px-4 py-2 rounded">
-        Kembali
-      </a>
-    </div>
-
-  </form>
+<!-- Tabel -->
+<div class="bg-white p-6 rounded-2xl shadow">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-bold">Data Mahasiswa</h2>
+    <a href="/mahasiswa/create" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">+ Tambah</a>
+  </div>
+  <table class="w-full text-sm text-left">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-4 py-2">No</th>
+        <th class="px-4 py-2">Nama</th>
+        <th class="px-4 py-2">NIM</th>
+        <th class="px-4 py-2">Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% mahasiswa.forEach((m, i) => { %>
+      <tr class="border-t">
+        <td class="px-4 py-2"><%= i + 1 %></td>
+        <td class="px-4 py-2"><%= m.nama %></td>
+        <td class="px-4 py-2"><%= m.nim %></td>
+        <td class="px-4 py-2 flex gap-2">
+          <a href="/mahasiswa/edit/<%= m.id %>" class="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500">Edit</a>
+          <button onclick="confirmDelete('<%= m.id %>')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Hapus</button>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
 </div>
 
 <script>
-  function validateForm() {
-    const nama = document.querySelector('input[name="nama"]').value;
-    const nim = document.querySelector('input[name="nim"]').value;
-
-    if (!nama || !nim) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Oops...',
-        text: 'Nama dan NIM wajib diisi!',
-      });
-      return false;
-    }
-
-    return true;
+  function confirmDelete(id) {
+    Swal.fire({
+      title: 'Yakin?',
+      text: 'Data akan dihapus permanen!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Ya, hapus!',
+      cancelButtonText: 'Cancel',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = '/mahasiswa/delete/' + id;
+      }
+    });
   }
 </script>

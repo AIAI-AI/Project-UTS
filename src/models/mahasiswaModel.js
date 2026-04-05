@@ -1,45 +1,33 @@
-let mahasiswa = [
-  { id: 1, nama: "Budi", nim: "12345" },
-];
+import prisma from "../config/prisma.js";
 
 // Get semua data
-export const getAll = () => mahasiswa;
+export const getAll = async () => {
+  return await prisma.mahasiswa.findMany();
+};
 
 // Get berdasarkan ID
-export const getById = (id) => {
-  return mahasiswa.find((m) => m.id == id);
+export const getById = async (id) => {
+  return await prisma.mahasiswa.findUnique({
+    where: { id: Number(id) },
+  });
 };
 
 // Create data baru
-export const create = (data) => {
-  const newData = {
-    id: Date.now(),
-    ...data,
-  };
-
-  mahasiswa.push(newData);
-  return newData;
+export const create = async (data) => {
+  return await prisma.mahasiswa.create({ data });
 };
 
 // Update data
-export const update = (id, data) => {
-  let updated = null;
-
-  mahasiswa = mahasiswa.map((m) => {
-    if (m.id == id) {
-      updated = { ...m, ...data };
-      return updated;
-    }
-    return m;
+export const update = async (id, data) => {
+  return await prisma.mahasiswa.update({
+    where: { id: Number(id) },
+    data,
   });
-
-  return updated;
 };
 
 // Hapus data
-export const remove = (id) => {
-  const before = mahasiswa.length;
-  mahasiswa = mahasiswa.filter((m) => m.id != id);
- 
-  return mahasiswa.length < before; 
+export const remove = async (id) => {
+  return await prisma.mahasiswa.delete({
+    where: { id: Number(id) },
+  });
 };
