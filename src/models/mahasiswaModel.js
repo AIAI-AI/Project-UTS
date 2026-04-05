@@ -1,22 +1,45 @@
 let mahasiswa = [
-{ id: 1, nama: "Budi", nim: "12345" },
+  { id: 1, nama: "Budi", nim: "12345" },
 ];
 
+// Get semua data
 export const getAll = () => mahasiswa;
 
-export const getById = (id) => mahasiswa.find((m) => m.id == id);
-
-export const create = (data) => { const newData = {
-id: Date.now(),
-...data,
-};
-mahasiswa.push(newData);
+// Get berdasarkan ID
+export const getById = (id) => {
+  return mahasiswa.find((m) => m.id == id);
 };
 
-export const update = (id, data) => { mahasiswa = mahasiswa.map((m) => m.id == id ? { ...m, ...data } : m
-);
+// Create data baru
+export const create = (data) => {
+  const newData = {
+    id: Date.now(),
+    ...data,
+  };
+
+  mahasiswa.push(newData);
+  return newData;
 };
 
+// Update data
+export const update = (id, data) => {
+  let updated = null;
+
+  mahasiswa = mahasiswa.map((m) => {
+    if (m.id == id) {
+      updated = { ...m, ...data };
+      return updated;
+    }
+    return m;
+  });
+
+  return updated;
+};
+
+// Hapus data
 export const remove = (id) => {
-mahasiswa = mahasiswa.filter((m) => m.id != id);
+  const before = mahasiswa.length;
+  mahasiswa = mahasiswa.filter((m) => m.id != id);
+ 
+  return mahasiswa.length < before; 
 };

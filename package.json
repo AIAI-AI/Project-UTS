@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "tailwindcss": "3"
   },
   "peerDependencies": {
     "typescript": "^5"
@@ -16,7 +17,6 @@
     "ejs": "^5.0.1",
     "hono": "^4.12.10",
     "mysql2": "^3.20.0",
-    "postcss": "^8.5.8",
-    "tailwindcss": "^4.2.2"
+    "postcss": "^8.5.8"
   }
 }
